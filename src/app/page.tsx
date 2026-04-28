@@ -1,65 +1,124 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { motion } from "framer-motion";
+import { Zap, Code, Terminal, Database, Shield, Globe } from "lucide-react";
+import Link from "next/link";
+
+const utils = [
+  {
+    name: "API Caller",
+    description: "Test your APIs with custom payloads, headers, and methods.",
+    icon: Zap,
+    href: "/api-caller",
+    color: "text-yellow-400",
+    bg: "bg-yellow-400/10",
+  },
+  {
+    name: "Code Snippets",
+    description: "Save and organize your frequently used code snippets.",
+    icon: Code,
+    href: "/snippets",
+    color: "text-blue-400",
+    bg: "bg-blue-400/10",
+  },
+  {
+    name: "Terminal",
+    description: "A built-in web terminal for quick commands.",
+    icon: Terminal,
+    href: "/terminal",
+    color: "text-green-400",
+    bg: "bg-green-400/10",
+  },
+  {
+    name: "Database Tools",
+    description: "Manage and visualize your database operations.",
+    icon: Database,
+    href: "/database",
+    color: "text-purple-400",
+    bg: "bg-purple-400/10",
+  },
+  {
+    name: "Auth Inspector",
+    description: "Inspect and debug JWT tokens and auth flows.",
+    icon: Shield,
+    href: "/auth",
+    color: "text-red-400",
+    bg: "bg-red-400/10",
+  },
+  {
+    name: "Webhooks",
+    description: "Listen and debug incoming webhook requests.",
+    icon: Globe,
+    href: "/webhooks",
+    color: "text-cyan-400",
+    bg: "bg-cyan-400/10",
+  },
+];
+
+const container = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const item = {
+  hidden: { y: 20, opacity: 0 },
+  show: { y: 0, opacity: 1 },
+};
+
+export default function Dashboard() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="max-w-6xl mx-auto">
+      <header className="mb-12">
+        <h2 className="text-4xl font-bold mb-2">Utility Projects</h2>
+        <p className="text-slate-400 text-lg">
+          Centralized toolkit for development and debugging.
+        </p>
+      </header>
+
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      >
+        {utils.map((util) => (
+          <Link key={util.name} href={util.href}>
+            <motion.div
+              variants={item}
+              className="glass-card p-6 rounded-2xl h-full flex flex-col cursor-pointer"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+              <div className={`w-12 h-12 rounded-xl ${util.bg} flex items-center justify-center mb-4`}>
+                <util.icon className={util.color} size={24} />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">{util.name}</h3>
+              <p className="text-slate-400 text-sm leading-relaxed">
+                {util.description}
+              </p>
+              <div className="mt-auto pt-6 flex items-center text-blue-400 text-sm font-medium">
+                Launch Utility
+                <svg
+                  className="ml-2 w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                  />
+                </svg>
+              </div>
+            </motion.div>
+          </Link>
+        ))}
+      </motion.div>
     </div>
   );
 }
